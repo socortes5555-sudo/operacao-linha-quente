@@ -61,6 +61,26 @@ for(const [x,z] of [[-32,-32],[32,-32],[-32,32],[32,32]]){
  box(3.3,.22,3.3,concrete,x,5.1,z);
  box(3.8,.28,3.8,dark,x,6.2,z);
 }
+// Barricadas com placas inclinadas e pilhas de pneus para quebrar silhuetas retangulares.
+const tireMaterial=new T.MeshStandardMaterial({color:0x181c1b,roughness:1});
+for(const [x,z] of [[-14,-18],[14,18],[-18,14],[18,-14],[-28,4],[28,-4]]){
+ for(let layer=0;layer<3;layer++){
+  const tire=new T.Mesh(new T.TorusGeometry(.62,.19,8,16),tireMaterial);
+  tire.rotation.x=Math.PI/2;tire.position.set(x,layer*.34+.24,z);
+  tire.castShadow=true;tire.receiveShadow=true;scene.add(tire);
+ }
+ // Colisor simplificado da pilha.
+ box(1.2,1.1,1.2,tireMaterial,x,.55,z);
+}
+for(const [x,z,angle] of [[-12,5,.25],[12,-5,-.25],[-6,-19,-.4],[6,19,.4]]){
+ const barricade=new T.Group();barricade.position.set(x,0,z);barricade.rotation.y=angle;scene.add(barricade);
+ for(const side of [-1,1]){
+  const leg=new T.Mesh(new T.BoxGeometry(.16,1.5,.16),dark);leg.position.set(side*1.4,.75,0);barricade.add(leg);
+ }
+ const plate=new T.Mesh(new T.BoxGeometry(3,1.1,.13),rust);
+ plate.position.set(0,1.05,0);plate.rotation.x=-.12;plate.castShadow=true;barricade.add(plate);
+ box(3,1.3,.6,rust,x,.65,z);
+}
 const orangeLamp=new T.PointLight(0xff884d,3.2,45);orangeLamp.position.set(-14,12,-18);scene.add(orangeLamp);
 const blueLamp=new T.PointLight(0x4b9cb5,2.4,45);blueLamp.position.set(17,11,12);scene.add(blueLamp);
 const steel=mat(0x344449,.57),rust=mat(0x765044,.78),stripe=mat(0xd18a3e,.68);
