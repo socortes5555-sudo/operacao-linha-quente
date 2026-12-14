@@ -16,8 +16,8 @@ const gun=new T.Group();hero.add(gun);gun.position.set(.08,2.58,.93);gun.rotatio
 for(let i=0;i<7;i++)cube(gun,.08,.07,.28,pads,.45+i*.14,.15,0);
 for(let i=0;i<10;i++){let x=(i%5-2)*.22;cube(hero,.12,.09,.045,i%2?armor:pads,x,3.06,.64)}
 const clock=new T.Clock();function frame(){requestAnimationFrame(frame);const dt=clock.getElapsedTime();hero.position.y=Math.sin(dt*1.7)*.027;hero.rotation.y=-.22+Math.sin(dt*.6)*.035;let w=innerWidth,h=innerHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.position.set(0,3.2,Math.max(10,17-(w/h-1.6)*2));camera.lookAt(0,2.1,0);camera.updateProjectionMatrix();renderer.render(scene,camera)}frame()}
-</script><script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.module.js';
+</script><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.module.js"}}</script><script type="module">
+import * as THREE from 'three';
 import {GLTFLoader} from 'https://cdn.jsdelivr.net/npm/three@0.149.0/examples/jsm/loaders/GLTFLoader.js';
 const canvas=document.querySelector('#world');
 const loader=new GLTFLoader();
@@ -37,5 +37,5 @@ loader.load('https://threejs.org/examples/models/gltf/Soldier.glb',gltf=>{
  const idle=gltf.animations.find(a=>/idle/i.test(a.name))||gltf.animations[0];if(idle)mixer.clipAction(idle).play();
  const clock=new THREE.Clock();
  function frame(){requestAnimationFrame(frame);mixer.update(Math.min(clock.getDelta(),.05));camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight,false);renderer.render(scene,camera)}frame();
-},undefined,()=>{document.querySelector('#status').textContent='Modelo 3D não carregou; cenário básico disponível.'});
+},undefined,()=>{document.querySelector('#status').textContent='Falha ao carregar o operador 3D; verifique sua conexão.'});
 </script></body></html>
