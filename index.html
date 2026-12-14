@@ -31,7 +31,7 @@ loader.load('https://threejs.org/examples/models/gltf/Soldier.glb',gltf=>{
  canvas.style.visibility='hidden';document.body.insertBefore(renderer.domElement,document.querySelector('#shade'));
  const soldier=gltf.scene;soldier.position.set(0,-.15,0);soldier.scale.set(1.85,1.85,1.85);soldier.rotation.y=Math.PI+.12;scene.add(soldier);
  // Equipamento de paintball preso ao operador (não é arma de fogo).
- const marker=new THREE.Group();soldier.add(marker);marker.position.set(.12,1.34,.47);marker.rotation.set(-.12,-.14,-.26);
+ const marker=new THREE.Group();soldier.add(marker);marker.position.set(.06,1.22,-.38);marker.scale.set(.53,.53,.53);marker.rotation.set(-.1,Math.PI-.2,-.12);
  const carbon=new THREE.MeshStandardMaterial({color:0x11191c,metalness:.52,roughness:.36}),alloy=new THREE.MeshStandardMaterial({color:0x343c3d,metalness:.82,roughness:.29});
  function part(g,w,h,d,x,y,z,m){let o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);g.add(o);return o}
  function pipe(g,r,l,x,y,z,m){let o=new THREE.Mesh(new THREE.CylinderGeometry(r,r,l,12),m);o.rotation.z=Math.PI/2;o.position.set(x,y,z);g.add(o);return o}
@@ -56,7 +56,7 @@ const hemi=new THREE.HemisphereLight(0xe1eaf5,0x35312a,.65);scene.add(hemi);
  const key=new THREE.DirectionalLight(0xffc18c,1.4);key.position.set(-3,7,5);scene.add(key);
  const rim=new THREE.DirectionalLight(0x7ebee9,.8);rim.position.set(4,4,-3);scene.add(rim);
  const mixer=new THREE.AnimationMixer(soldier);
- const idle=gltf.animations.find(a=>/idle/i.test(a.name))||gltf.animations[0];if(idle)mixer.clipAction(idle).play();
+ const idle=gltf.animations.find(a=>/idle/i.test(a.name));if(idle)mixer.clipAction(idle).play();
  const clock=new THREE.Clock();
  function frame(){requestAnimationFrame(frame);mixer.update(Math.min(clock.getDelta(),.05));camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight,false);renderer.render(scene,camera)}frame();
 },undefined,()=>{document.querySelector('#status').textContent='Falha ao carregar o operador 3D; verifique sua conexão.'});
