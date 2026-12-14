@@ -21,7 +21,7 @@ import * as THREE from 'three';
 import {GLTFLoader} from 'https://cdn.jsdelivr.net/npm/three@0.149.0/examples/jsm/loaders/GLTFLoader.js';
 const canvas=document.querySelector('#world');
 const loader=new GLTFLoader();
-loader.load('https://threejs.org/examples/models/gltf/Soldier.glb',gltf=>{
+loader.load('https://raw.githubusercontent.com/cktang88/3d-fps/main/public/assets/models/characters/soldier_tac.glb',gltf=>{
  const scene=new THREE.Scene();scene.background=null;
  const camera=new THREE.PerspectiveCamera(35,innerWidth/innerHeight,.1,100);camera.position.set(0,1.75,6.3);camera.lookAt(0,1.65,0);
  const renderer=new THREE.WebGLRenderer({alpha:true,antialias:true,powerPreference:'high-performance'});
@@ -29,30 +29,11 @@ loader.load('https://threejs.org/examples/models/gltf/Soldier.glb',gltf=>{
  renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.43;
  renderer.domElement.id='operator3d';Object.assign(renderer.domElement.style,{position:'fixed',inset:'0',width:'100%',height:'100%',pointerEvents:'none',zIndex:'0'});
  canvas.style.visibility='hidden';document.body.insertBefore(renderer.domElement,document.querySelector('#shade'));
- const soldier=gltf.scene;soldier.position.set(0,-.15,0);soldier.scale.set(1.85,1.85,1.85);soldier.rotation.y=Math.PI+.12;scene.add(soldier);
- // Equipamento de paintball preso ao operador (não é arma de fogo).
- const marker=new THREE.Group();soldier.add(marker);marker.position.set(.38,.88,-.19);marker.scale.set(.31,.31,.31);marker.rotation.set(-.08,Math.PI-.22,-.22);
- const carbon=new THREE.MeshStandardMaterial({color:0x11191c,metalness:.52,roughness:.36}),alloy=new THREE.MeshStandardMaterial({color:0x343c3d,metalness:.82,roughness:.29});
- function part(g,w,h,d,x,y,z,m){let o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);g.add(o);return o}
- function pipe(g,r,l,x,y,z,m){let o=new THREE.Mesh(new THREE.CylinderGeometry(r,r,l,12),m);o.rotation.z=Math.PI/2;o.position.set(x,y,z);g.add(o);return o}
- part(marker,.83,.19,.2,0,0,0,alloy);part(marker,.3,.36,.17,-.19,-.22,0,carbon);
- pipe(marker,.055,.84,.77,.02,0,carbon);pipe(marker,.078,.18,1.23,.02,0,alloy);
- part(marker,.48,.11,.18,-.63,-.08,0,carbon);part(marker,.13,.24,.15,-.06,.19,0,alloy);
- const hopper=new THREE.Mesh(new THREE.SphereGeometry(.25,16,12),carbon);hopper.scale.set(1.3,.85,.8);hopper.position.set(-.13,.49,0);marker.add(hopper);
- part(marker,.18,.23,.12,-.13,.31,0,alloy);
- const bottle=pipe(marker,.15,.56,-.69,-.34,0,carbon);bottle.rotation.z=.35;
- // Ancorar o marcador à mão direita do esqueleto, em vez de deixá-lo flutuando no espaço.
- const bones=[];soldier.traverse(o=>{if(o.isBone)bones.push(o)});
- const hand=bones.find(o=>/right.?hand|hand.?r$/i.test(o.name))||bones.find(o=>/hand/i.test(o.name)&&/right|_r/i.test(o.name));
- if(hand){
- // Calcular posição real da mão no espaço local do personagem para evitar arma invisível.
- soldier.updateMatrixWorld(true);
- const p=new THREE.Vector3();hand.getWorldPosition(p);soldier.worldToLocal(p);
- marker.position.copy(p);marker.position.z-=.23;marker.position.y+=.04;
- marker.rotation.set(0,Math.PI-.18,-.08);marker.scale.set(.27,.27,.27);
- }else{marker.position.set(.38,1.05,-.35);marker.rotation.set(0,Math.PI-.18,-.08);marker.scale.set(.27,.27,.27)}
-
-
+ const soldier=gltf.scene;soldier.position.set(0,-.15,0);soldier.scale.set(1.85,1.85,1.85);soldier.rotation.y=.12;scene.add(soldier);
+ // Modelo tático completo substitui o soldado futurista; não exibir arma flutuante.
+ const bounds=new THREE.Box3().setFromObject(soldier),size=bounds.getSize(new THREE.Vector3());
+ const center=bounds.getCenter(new THREE.Vector3());
+ soldier.position.set(-center.x*1.85,-bounds.min.y*1.85-.1,-center.z*1.85);
  const concrete=new THREE.MeshStandardMaterial({color:0x242b2c,roughness:.94}),steel=new THREE.MeshStandardMaterial({color:0x303d40,metalness:.75,roughness:.42}),rust=new THREE.MeshStandardMaterial({color:0x694133,metalness:.45,roughness:.75});
 function prop(w,h,d,x,y,z,mat){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);scene.add(m);return m}
 prop(28,.2,24,0,-.12,-4,concrete);prop(28,12,.3,0,5,-13,concrete);
@@ -70,5 +51,5 @@ const hemi=new THREE.HemisphereLight(0xe1eaf5,0x35312a,.65);scene.add(hemi);
  const idle=gltf.animations.find(a=>/idle/i.test(a.name));if(idle)mixer.clipAction(idle).play();
  const clock=new THREE.Clock();
  function frame(){requestAnimationFrame(frame);mixer.update(Math.min(clock.getDelta(),.05));camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight,false);renderer.render(scene,camera)}frame();
-},undefined,()=>{document.querySelector('#status').textContent='Falha ao carregar o operador 3D; verifique sua conexão.'});
+},undefined,()=>{document.querySelector('#status').textContent='Não foi possível carregar o novo operador tático.'});
 </script></body></html>
