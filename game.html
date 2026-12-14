@@ -58,24 +58,52 @@ for(const [x,z] of [[-9,-11],[9,-12],[-15,5],[15,7],[-6,20],[7,22]]){crate(x,z);
 for(const [x,z] of [[-18,-25],[19,-28],[-24,18],[24,20]]){box(8,3.8,3.6,steel,x,1.9,z);box(8.2,.13,3.8,stripe,x,3.87,z)}
 for(const z of [-35,35])for(let x=-35;x<=35;x+=9)box(8,3,.35,dark,x,1.5,z);
 for(const x of [-35,35])for(let z=-27;z<=27;z+=9)box(.35,3,8,dark,x,1.5,z);
-function soldier(hostile=false){const g=new T.Group(),uniform=hostile?enemyMat:green;const limbMat=hostile?red:green;function part(parent,geo,m,x,y,z){const o=new T.Mesh(geo,m);o.position.set(x,y,z);o.castShadow=true;parent.add(o);return o}
-part(g,new T.CylinderGeometry(.36,.30,.86,12),uniform,0,1.55,0);part(g,new T.BoxGeometry(.65,.58,.36),black,0,1.64,-.24);
-part(g,new T.SphereGeometry(.23,16,12),skin,0,2.24,0);part(g,new T.SphereGeometry(.27,16,10),uniform,0,2.38,0);
-part(g,new T.BoxGeometry(.38,.13,.12),black,0,2.24,-.23);
-const arms=[],legs=[];for(const s of [-1,1]){
- const shoulder=new T.Group();shoulder.position.set(s*.43,1.88,0);g.add(shoulder);
- part(shoulder,new T.CylinderGeometry(.115,.095,.67,10),limbMat,0,-.34,0);
- part(shoulder,new T.SphereGeometry(.115,10,8),black,0,-.67,0);arms.push(shoulder);
- const hip=new T.Group();hip.position.set(s*.19,1.12,0);g.add(hip);
- part(hip,new T.CylinderGeometry(.15,.12,.87,10),uniform,0,-.43,0);
- part(hip,new T.BoxGeometry(.26,.17,.43),dark,0,-.94,-.11);legs.push(hip);
+function soldier(hostile=false){
+ const g=new T.Group(),uniform=hostile?enemyMat:green,accent=hostile?red:steel;
+ const cloth=new T.MeshStandardMaterial({color:hostile?0x67594d:0x465b4a,roughness:.95});
+ const armor=new T.MeshStandardMaterial({color:hostile?0x433b36:0x242e2a,roughness:.76,metalness:.12});
+ const rubber=new T.MeshStandardMaterial({color:0x151b1b,roughness:.88});
+ const visor=new T.MeshStandardMaterial({color:0x172b34,roughness:.17,metalness:.55});
+ function part(parent,geo,m,x,y,z){const o=new T.Mesh(geo,m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o}
+ // Corpo, colete balístico com placas e bolsos.
+ part(g,new T.CylinderGeometry(.34,.28,.83,12),cloth,0,1.59,0);
+ part(g,new T.BoxGeometry(.7,.65,.23),armor,0,1.66,-.23);
+ part(g,new T.BoxGeometry(.56,.43,.075),accent,0,1.73,-.39);
+ for(const x of [-.21,0,.21]){part(g,new T.BoxGeometry(.17,.22,.12),armor,x,1.43,-.43);part(g,new T.BoxGeometry(.13,.035,.13),rubber,x,1.56,-.43)}
+ part(g,new T.BoxGeometry(.75,.14,.34),rubber,0,1.2,0);
+ // Máscara de paintball, capacete e visor escuro.
+ part(g,new T.SphereGeometry(.235,18,14),skin,0,2.25,0);
+ part(g,new T.SphereGeometry(.275,18,12),armor,0,2.41,.015);
+ part(g,new T.BoxGeometry(.48,.18,.19),visor,0,2.28,-.225);
+ part(g,new T.BoxGeometry(.38,.19,.18),rubber,0,2.09,-.23);
+ for(const x of [-.18,.18]){part(g,new T.BoxGeometry(.09,.17,.19),armor,x,2.18,-.16);part(g,new T.BoxGeometry(.12,.06,.15),rubber,x,2.38,-.18)}
+ const arms=[],legs=[];
+ for(const s of [-1,1]){
+  const shoulder=new T.Group();shoulder.position.set(s*.43,1.94,0);g.add(shoulder);
+  part(shoulder,new T.SphereGeometry(.19,12,10),armor,0,-.06,0);
+  part(shoulder,new T.CylinderGeometry(.15,.12,.48,10),cloth,0,-.3,0);
+  part(shoulder,new T.SphereGeometry(.13,10,8),rubber,0,-.58,0);
+  part(shoulder,new T.CylinderGeometry(.12,.095,.27,10),cloth,0,-.72,-.08);
+  part(shoulder,new T.BoxGeometry(.16,.13,.17),rubber,0,-.88,-.1);
+  arms.push(shoulder);
+  const hip=new T.Group();hip.position.set(s*.19,1.14,0);g.add(hip);
+  part(hip,new T.CylinderGeometry(.18,.14,.58,12),cloth,0,-.3,0);
+  part(hip,new T.BoxGeometry(.3,.2,.29),armor,0,-.62,-.04);
+  part(hip,new T.CylinderGeometry(.14,.105,.36,10),cloth,0,-.83,0);
+  part(hip,new T.BoxGeometry(.28,.23,.45),rubber,0,-1.07,-.1);
+  legs.push(hip);
+ }
+ // Marcador de paintball com reservatório, trilho e empunhadura.
+ const weapon=new T.Group();weapon.position.set(.12,1.57,-.54);g.add(weapon);
+ part(weapon,new T.BoxGeometry(.65,.17,.2),rubber,0,0,0);
+ part(weapon,new T.BoxGeometry(.38,.055,.16),accent,0,.12,-.04);
+ part(weapon,new T.CylinderGeometry(.045,.045,.82,12),rubber,0,0,-.64).rotation.x=Math.PI/2;
+ part(weapon,new T.CylinderGeometry(.075,.075,.12,12),armor,0,0,-1.06).rotation.x=Math.PI/2;
+ part(weapon,new T.BoxGeometry(.13,.33,.12),rubber,.13,-.23,.12);
+ const hopper=part(weapon,new T.SphereGeometry(.2,14,12),rubber,-.12,.31,-.08);hopper.scale.set(1.15,.9,.9);
+ part(weapon,new T.CylinderGeometry(.05,.05,.2,10),armor,-.12,.14,-.08);
+ g.userData={arms,legs,weapon};return g
 }
-const weapon=new T.Group();weapon.position.set(.12,1.54,-.54);g.add(weapon);
-part(weapon,new T.BoxGeometry(.63,.17,.2),black,0,0,0);
-part(weapon,new T.CylinderGeometry(.045,.045,.7,12),dark,0,0,-.59).rotation.x=Math.PI/2;
-part(weapon,new T.BoxGeometry(.13,.33,.12),black,.13,-.23,.12);
-if(!hostile){const hopper=part(weapon,new T.SphereGeometry(.19,14,10),black,-.12,.29,-.06);hopper.scale.set(1.2,.85,.9);part(weapon,new T.CylinderGeometry(.055,.055,.2,10),dark,-.12,.13,-.06)}
-g.userData={arms,legs,weapon};return g}
 let player=soldier();scene.add(player);const enemies=[];for(let i=0;i<8;i++){let a=i*Math.PI*2/8,dist=19+(i%3)*11,g=soldier(true);g.position.set(Math.sin(a)*dist,0,Math.cos(a)*dist);scene.add(g);enemies.push({g,alive:true,phase:i*1.4})}// Carregar personagens 3D com esqueleto e animações; manter o protótipo jogável se a rede falhar.
 const characterMixers=[];
 // Indicador de carregamento dos modelos: erros de rede não ficam invisíveis.
@@ -93,7 +121,7 @@ function installCharacters(){
    const clips=gltf.animations;
    const swap=(old,hostile,phase=0)=>{
      const actor=window.cloneSkinnedSoldier(original);
-     actor.scale.setScalar(1.25);actor.rotation.y+=Math.PI;
+     actor.scale.setScalar(1.25);
      actor.position.copy(old.position);
      actor.rotation.copy(old.rotation);
      scene.remove(old);scene.add(actor);
