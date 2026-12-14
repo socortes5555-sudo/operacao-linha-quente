@@ -30,6 +30,18 @@ loader.load('https://threejs.org/examples/models/gltf/Soldier.glb',gltf=>{
  renderer.domElement.id='operator3d';Object.assign(renderer.domElement.style,{position:'fixed',inset:'0',width:'100%',height:'100%',pointerEvents:'none',zIndex:'0'});
  canvas.style.visibility='hidden';document.body.insertBefore(renderer.domElement,document.querySelector('#shade'));
  const soldier=gltf.scene;soldier.position.set(0,-.15,0);soldier.scale.set(1.85,1.85,1.85);soldier.rotation.y=Math.PI+.12;scene.add(soldier);
+ // Equipamento de paintball preso ao operador (não é arma de fogo).
+ const marker=new THREE.Group();soldier.add(marker);marker.position.set(.12,1.34,.47);marker.rotation.set(-.12,-.14,-.26);
+ const carbon=new THREE.MeshStandardMaterial({color:0x11191c,metalness:.52,roughness:.36}),alloy=new THREE.MeshStandardMaterial({color:0x343c3d,metalness:.82,roughness:.29});
+ function part(g,w,h,d,x,y,z,m){let o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);g.add(o);return o}
+ function pipe(g,r,l,x,y,z,m){let o=new THREE.Mesh(new THREE.CylinderGeometry(r,r,l,12),m);o.rotation.z=Math.PI/2;o.position.set(x,y,z);g.add(o);return o}
+ part(marker,.83,.19,.2,0,0,0,alloy);part(marker,.3,.36,.17,-.19,-.22,0,carbon);
+ pipe(marker,.055,.84,.77,.02,0,carbon);pipe(marker,.078,.18,1.23,.02,0,alloy);
+ part(marker,.48,.11,.18,-.63,-.08,0,carbon);part(marker,.13,.24,.15,-.06,.19,0,alloy);
+ const hopper=new THREE.Mesh(new THREE.SphereGeometry(.25,16,12),carbon);hopper.scale.set(1.3,.85,.8);hopper.position.set(-.13,.49,0);marker.add(hopper);
+ part(marker,.18,.23,.12,-.13,.31,0,alloy);
+ const bottle=pipe(marker,.15,.56,-.69,-.34,0,carbon);bottle.rotation.z=.35;
+
  const concrete=new THREE.MeshStandardMaterial({color:0x242b2c,roughness:.94}),steel=new THREE.MeshStandardMaterial({color:0x303d40,metalness:.75,roughness:.42}),rust=new THREE.MeshStandardMaterial({color:0x694133,metalness:.45,roughness:.75});
 function prop(w,h,d,x,y,z,mat){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);scene.add(m);return m}
 prop(28,.2,24,0,-.12,-4,concrete);prop(28,12,.3,0,5,-13,concrete);
