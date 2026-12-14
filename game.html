@@ -56,6 +56,13 @@ if(!hostile){const hopper=part(weapon,new T.SphereGeometry(.19,14,10),black,-.12
 g.userData={arms,legs,weapon};return g}
 let player=soldier();scene.add(player);const enemies=[];for(let i=0;i<8;i++){let a=i*Math.PI*2/8,dist=19+(i%3)*11,g=soldier(true);g.position.set(Math.sin(a)*dist,0,Math.cos(a)*dist);scene.add(g);enemies.push({g,alive:true,phase:i*1.4})}// Carregar personagens 3D com esqueleto e animações; manter o protótipo jogável se a rede falhar.
 const characterMixers=[];
+// Indicador de carregamento dos modelos: erros de rede não ficam invisíveis.
+const modelStatus=document.createElement('div');
+modelStatus.style.cssText='position:fixed;top:55px;right:12px;z-index:9;background:#101b24dc;color:#e7f1f2;padding:7px 11px;border-radius:8px;font:600 11px system-ui;pointer-events:none';
+modelStatus.textContent='CARREGANDO PERSONAGENS 3D...';
+document.body.appendChild(modelStatus);
+setTimeout(()=>{if(modelStatus.textContent.includes('CARREGANDO'))modelStatus.textContent='MODELOS 3D: REDE LENTA OU INDISPONÍVEL'},12000);
+
 function installCharacters(){
  const loader=new T.GLTFLoader();
  loader.load('https://threejs.org/examples/models/gltf/Soldier.glb',gltf=>{
@@ -80,7 +87,8 @@ function installCharacters(){
    const oldPlayer=player;
    player=swap(oldPlayer,false);
    for(const e of enemies)e.g=swap(e.g,true,e.phase);
- },undefined,err=>{console.warn('Modelo 3D indisponível; personagens básicos mantidos',err)});
+   modelStatus.textContent='PERSONAGENS 3D CARREGADOS';setTimeout(()=>modelStatus.remove(),3000);
+ },undefined,err=>{modelStatus.textContent='ERRO AO CARREGAR PERSONAGENS 3D';console.warn('Modelo 3D indisponível; personagens básicos mantidos',err)});
 }
 // O carregador moderno é um módulo ES; a versão antiga /examples/js/ não existe.
 window.installRiggedSoldiers=installCharacters;
