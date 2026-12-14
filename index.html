@@ -21,19 +21,19 @@ import * as THREE from 'three';
 import {GLTFLoader} from 'https://cdn.jsdelivr.net/npm/three@0.149.0/examples/jsm/loaders/GLTFLoader.js';
 const canvas=document.querySelector('#world');
 const loader=new GLTFLoader();
-loader.load('https://raw.githubusercontent.com/cktang88/3d-fps/main/public/assets/models/characters/soldier_tac.glb',gltf=>{
+loader.load('https://threejs.org/examples/models/gltf/Soldier.glb',gltf=>{
  const scene=new THREE.Scene();scene.background=null;
- const camera=new THREE.PerspectiveCamera(35,innerWidth/innerHeight,.1,100);camera.position.set(0,1.75,6.3);camera.lookAt(0,1.65,0);
+ const camera=new THREE.PerspectiveCamera(35,innerWidth/innerHeight,.1,100);camera.position.set(0,1.55,6.1);camera.lookAt(0,1.35,0);
  const renderer=new THREE.WebGLRenderer({alpha:true,antialias:true,powerPreference:'high-performance'});
  renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.setSize(innerWidth,innerHeight);
  renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.43;
  renderer.domElement.id='operator3d';Object.assign(renderer.domElement.style,{position:'fixed',inset:'0',width:'100%',height:'100%',pointerEvents:'none',zIndex:'0'});
  canvas.style.visibility='hidden';document.body.insertBefore(renderer.domElement,document.querySelector('#shade'));
- const soldier=gltf.scene;soldier.position.set(0,-.15,0);soldier.scale.set(1.85,1.85,1.85);soldier.rotation.y=.12;scene.add(soldier);
+ const soldier=gltf.scene;soldier.position.set(0,-.15,0);soldier.scale.set(1.85,1.85,1.85);soldier.rotation.y=Math.PI+.12;scene.add(soldier);
  // Modelo tático completo substitui o soldado futurista; não exibir arma flutuante.
  const bounds=new THREE.Box3().setFromObject(soldier),size=bounds.getSize(new THREE.Vector3());
  const center=bounds.getCenter(new THREE.Vector3());
- soldier.position.set(-center.x*1.85,-bounds.min.y*1.85-.1,-center.z*1.85);
+ soldier.position.set(-center.x,-bounds.min.y,-center.z);soldier.scale.setScalar(2.8/Math.max(size.y,.001));soldier.position.multiplyScalar(soldier.scale.x);
  const concrete=new THREE.MeshStandardMaterial({color:0x242b2c,roughness:.94}),steel=new THREE.MeshStandardMaterial({color:0x303d40,metalness:.75,roughness:.42}),rust=new THREE.MeshStandardMaterial({color:0x694133,metalness:.45,roughness:.75});
 function prop(w,h,d,x,y,z,mat){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);scene.add(m);return m}
 prop(28,.2,24,0,-.12,-4,concrete);prop(28,12,.3,0,5,-13,concrete);
@@ -51,5 +51,5 @@ const hemi=new THREE.HemisphereLight(0xe1eaf5,0x35312a,.65);scene.add(hemi);
  const idle=gltf.animations.find(a=>/idle/i.test(a.name));if(idle)mixer.clipAction(idle).play();
  const clock=new THREE.Clock();
  function frame(){requestAnimationFrame(frame);mixer.update(Math.min(clock.getDelta(),.05));camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight,false);renderer.render(scene,camera)}frame();
-},undefined,()=>{document.querySelector('#status').textContent='Não foi possível carregar o novo operador tático.'});
+},undefined,()=>{canvas.style.visibility='visible';const s=document.querySelector('#status');if(s)s.textContent='Modelo externo indisponível; operador de reserva ativo.';});
 </script></body></html>
