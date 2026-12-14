@@ -43,6 +43,24 @@ for(const [x,z,w,h,d] of [
 for(const [x,z] of [[-12,-24],[12,24],[-27,-9],[27,9],[-5,29],[5,-29]])
 box(2.5,1.5,2.5,green,x,.75,z);
 // Arena de treinamento: iluminação, contêineres, barris e barreiras de cobertura.
+// Cenografia de campo: torres, cercas e painéis de cobertura, sem bloquear o spawn.
+const meshFence=new T.MeshStandardMaterial({color:0x465650,roughness:.84,metalness:.3,transparent:true,opacity:.7,side:T.DoubleSide});
+const fenceGeo=new T.PlaneGeometry(8,4,8,4);
+for(const side of [-1,1])for(let i=-4;i<=4;i++){
+ const x=i*8;
+ const fence=new T.Mesh(fenceGeo,meshFence);fence.position.set(x,2,side*39);fence.receiveShadow=true;scene.add(fence);
+ box(.16,4,.16,dark,x-4,2,side*39);
+}
+for(const side of [-1,1])for(let i=-4;i<=4;i++){
+ const z=i*8;
+ const fence=new T.Mesh(fenceGeo,meshFence);fence.rotation.y=Math.PI/2;fence.position.set(side*39,2,z);scene.add(fence);
+ box(.16,4,.16,dark,side*39,2,z-4);
+}
+for(const [x,z] of [[-32,-32],[32,-32],[-32,32],[32,32]]){
+ for(const dx of [-1.2,1.2])for(const dz of [-1.2,1.2])box(.18,6,.18,dark,x+dx,3,z+dz);
+ box(3.3,.22,3.3,concrete,x,5.1,z);
+ box(3.8,.28,3.8,dark,x,6.2,z);
+}
 const orangeLamp=new T.PointLight(0xff884d,3.2,45);orangeLamp.position.set(-14,12,-18);scene.add(orangeLamp);
 const blueLamp=new T.PointLight(0x4b9cb5,2.4,45);blueLamp.position.set(17,11,12);scene.add(blueLamp);
 const steel=mat(0x344449,.57),rust=mat(0x765044,.78),stripe=mat(0xd18a3e,.68);
