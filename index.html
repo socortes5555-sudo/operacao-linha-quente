@@ -31,7 +31,7 @@ loader.load('https://threejs.org/examples/models/gltf/Soldier.glb',gltf=>{
  canvas.style.visibility='hidden';document.body.insertBefore(renderer.domElement,document.querySelector('#shade'));
  const soldier=gltf.scene;soldier.position.set(0,-.15,0);soldier.scale.set(1.85,1.85,1.85);soldier.rotation.y=Math.PI+.12;scene.add(soldier);
  // Equipamento de paintball preso ao operador (não é arma de fogo).
- const marker=new THREE.Group();soldier.add(marker);marker.position.set(.06,1.22,-.38);marker.scale.set(.53,.53,.53);marker.rotation.set(-.1,Math.PI-.2,-.12);
+ const marker=new THREE.Group();soldier.add(marker);marker.position.set(.38,.88,-.19);marker.scale.set(.31,.31,.31);marker.rotation.set(-.08,Math.PI-.22,-.22);
  const carbon=new THREE.MeshStandardMaterial({color:0x11191c,metalness:.52,roughness:.36}),alloy=new THREE.MeshStandardMaterial({color:0x343c3d,metalness:.82,roughness:.29});
  function part(g,w,h,d,x,y,z,m){let o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);g.add(o);return o}
  function pipe(g,r,l,x,y,z,m){let o=new THREE.Mesh(new THREE.CylinderGeometry(r,r,l,12),m);o.rotation.z=Math.PI/2;o.position.set(x,y,z);g.add(o);return o}
