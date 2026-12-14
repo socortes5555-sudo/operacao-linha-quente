@@ -44,8 +44,13 @@ loader.load('https://threejs.org/examples/models/gltf/Soldier.glb',gltf=>{
  // Ancorar o marcador à mão direita do esqueleto, em vez de deixá-lo flutuando no espaço.
  const bones=[];soldier.traverse(o=>{if(o.isBone)bones.push(o)});
  const hand=bones.find(o=>/right.?hand|hand.?r$/i.test(o.name))||bones.find(o=>/hand/i.test(o.name)&&/right|_r/i.test(o.name));
- if(hand){hand.add(marker);marker.position.set(.07,-.045,.1);marker.rotation.set(-Math.PI/2,0,Math.PI/2);marker.scale.set(.23,.23,.23)}
- else {marker.position.set(.28,.85,-.22);marker.scale.set(.25,.25,.25)}
+ if(hand){
+ // Calcular posição real da mão no espaço local do personagem para evitar arma invisível.
+ soldier.updateMatrixWorld(true);
+ const p=new THREE.Vector3();hand.getWorldPosition(p);soldier.worldToLocal(p);
+ marker.position.copy(p);marker.position.z-=.23;marker.position.y+=.04;
+ marker.rotation.set(0,Math.PI-.18,-.08);marker.scale.set(.27,.27,.27);
+ }else{marker.position.set(.38,1.05,-.35);marker.rotation.set(0,Math.PI-.18,-.08);marker.scale.set(.27,.27,.27)}
 
 
  const concrete=new THREE.MeshStandardMaterial({color:0x242b2c,roughness:.94}),steel=new THREE.MeshStandardMaterial({color:0x303d40,metalness:.75,roughness:.42}),rust=new THREE.MeshStandardMaterial({color:0x694133,metalness:.45,roughness:.75});
