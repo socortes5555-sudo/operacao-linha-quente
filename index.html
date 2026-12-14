@@ -41,6 +41,12 @@ loader.load('https://threejs.org/examples/models/gltf/Soldier.glb',gltf=>{
  const hopper=new THREE.Mesh(new THREE.SphereGeometry(.25,16,12),carbon);hopper.scale.set(1.3,.85,.8);hopper.position.set(-.13,.49,0);marker.add(hopper);
  part(marker,.18,.23,.12,-.13,.31,0,alloy);
  const bottle=pipe(marker,.15,.56,-.69,-.34,0,carbon);bottle.rotation.z=.35;
+ // Ancorar o marcador à mão direita do esqueleto, em vez de deixá-lo flutuando no espaço.
+ const bones=[];soldier.traverse(o=>{if(o.isBone)bones.push(o)});
+ const hand=bones.find(o=>/right.?hand|hand.?r$/i.test(o.name))||bones.find(o=>/hand/i.test(o.name)&&/right|_r/i.test(o.name));
+ if(hand){hand.add(marker);marker.position.set(.07,-.045,.1);marker.rotation.set(-Math.PI/2,0,Math.PI/2);marker.scale.set(.23,.23,.23)}
+ else {marker.position.set(.28,.85,-.22);marker.scale.set(.25,.25,.25)}
+
 
  const concrete=new THREE.MeshStandardMaterial({color:0x242b2c,roughness:.94}),steel=new THREE.MeshStandardMaterial({color:0x303d40,metalness:.75,roughness:.42}),rust=new THREE.MeshStandardMaterial({color:0x694133,metalness:.45,roughness:.75});
 function prop(w,h,d,x,y,z,mat){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);scene.add(m);return m}
