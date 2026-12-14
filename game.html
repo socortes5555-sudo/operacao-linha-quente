@@ -44,6 +44,7 @@ for(const [x,z] of [[-12,-24],[12,24],[-27,-9],[27,9],[-5,29],[5,-29]])
 box(2.5,1.5,2.5,green,x,.75,z);
 // Arena de treinamento: iluminação, contêineres, barris e barreiras de cobertura.
 // Cenografia de campo: torres, cercas e painéis de cobertura, sem bloquear o spawn.
+const steel=mat(0x344449,.57),rust=mat(0x765044,.78),stripe=mat(0xd18a3e,.68);
 const meshFence=new T.MeshStandardMaterial({color:0x465650,roughness:.84,metalness:.3,transparent:true,opacity:.7,side:T.DoubleSide});
 const fenceGeo=new T.PlaneGeometry(8,4,8,4);
 for(const side of [-1,1])for(let i=-4;i<=4;i++){
@@ -83,7 +84,7 @@ for(const [x,z,angle] of [[-12,5,.25],[12,-5,-.25],[-6,-19,-.4],[6,19,.4]]){
 }
 const orangeLamp=new T.PointLight(0xff884d,3.2,45);orangeLamp.position.set(-14,12,-18);scene.add(orangeLamp);
 const blueLamp=new T.PointLight(0x4b9cb5,2.4,45);blueLamp.position.set(17,11,12);scene.add(blueLamp);
-const steel=mat(0x344449,.57),rust=mat(0x765044,.78),stripe=mat(0xd18a3e,.68);
+
 // Marcas de pista, sinalização de segurança e iluminação de campo.
 const paintLine=mat(0xd5a15a),paintMark=mat(0xaec2bd);
 for(const z of [-31,31])for(let x=-30;x<=30;x+=6)box(3,.025,.12,paintLine,x,.018,z);
